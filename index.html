@@ -4,135 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EMI ട്രാക്കർ</title>
-<meta name="claude:search" content="A Malayalam EMI tracker for loan instalments. Add loans, see each month's dues, mark them paid, check outstanding balance and compare EMIs with salary. Light and dark, mobile-friendly monthly planner style.">
+<meta name="claude:search" content="A Malayalam and English EMI tracker for loan instalments, styled like a mobile monthly planner with a green summary card and bottom tabs. Mark dues paid, see interest rates, reports and salary share.">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F6F4;--card:#fff;--ink:#17231d;--mute:#5d6b63;--line:#dde3df;--green:#176b48;--on:#fff;--red:#b3402f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101613;--card:#19211d;--ink:#e8eee9;--mute:#9dada3;--line:#2c3831;--green:#5fc596;--on:#082016;--red:#f08c7b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101613;--card:#19211d;--ink:#e8eee9;--mute:#9dada3;--line:#2c3831;--green:#5fc596;--on:#082016;--red:#f08c7b;color-scheme:dark}
+:root{--bg:#f4f6f4;--card:#fff;--ink:#17201c;--mute:#66706b;--line:#e3e8e5;--green:#356d4d;--accent:#356d4d;--peach:#fbeee4;--brown:#6b3a1c;--red:#b3402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101412;--card:#1a201d;--ink:#e9eeeb;--mute:#9ba8a1;--line:#2c3631;--accent:#77c29b;--peach:#33261d;--brown:#f1c3a3;--red:#f08c7b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101412;--card:#1a201d;--ink:#e9eeeb;--mute:#9ba8a1;--line:#2c3631;--accent:#77c29b;--peach:#33261d;--brown:#f1c3a3;--red:#f08c7b;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Anek Malayalam',sans-serif}
-main{max-width:560px;margin:auto;padding:16px}
-h1{font-size:1.5rem;margin:0}h2{font-size:1.1rem;margin:24px 0 8px}
-.nav,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-section,.loan,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
-.big{font-size:2.2rem;font-weight:700;color:var(--green)}
-small{color:var(--mute)}
-button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;min-height:42px}
-button{cursor:pointer}button.go{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
-input{width:100%;background:var(--bg)}
-label{display:block;margin-bottom:10px;font-size:.92rem}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--green)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Anek Malayalam',sans-serif}
+main{max-width:480px;margin:auto;padding:12px 16px calc(120px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:8px;min-height:42px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{margin-bottom:12px}header b{font-size:1.5rem;display:inline-block;min-width:150px;text-align:center}
+.pill{border:1px solid var(--line);border-radius:30px;padding:0 14px;font-weight:600;background:var(--card)}
+.hero{background:var(--green);color:#fff;border-radius:26px;padding:22px}
+.hero .big{font-size:3rem;font-weight:700;line-height:1.2}
+.tiles,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#ffffff1f;border-radius:14px;padding:10px 14px}.tile b{display:block;font-size:1.3rem}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--accent)}
+.hero .bar{background:#ffffff40}.hero .bar i{background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.grid .card{margin:0;padding:14px;border-radius:18px}
+.peach{background:var(--peach);color:var(--brown)}.peach button{background:var(--card);color:var(--brown);border-radius:14px;padding:8px 14px;font-weight:700}
+h2{font-size:1.2rem;margin:0 0 10px}small,.mute{color:var(--mute)}.hero small,.peach small{color:inherit}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#8883;color:var(--accent);flex:none}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.item span:nth-child(2){flex:1;min-width:0}
+.chk{border:2px solid var(--line);border-radius:50%;width:42px}.chk.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;margin-bottom:10px}input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.go{width:100%;background:var(--green);color:#fff;border-radius:14px;font-weight:700}
 .warn{color:var(--red)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid b{display:block;font-size:1.25rem}
-.split{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--line);margin:8px 0}.split i{background:var(--green)}.split u{background:var(--red)}
-.cols{display:flex;gap:6px;align-items:flex-end;height:130px;text-align:center}.cols div{flex:1;font-size:.72rem}.cols i{display:block;background:var(--green);border-radius:5px 5px 0 0;margin:2px 0}
+.cols{display:flex;gap:6px;align-items:flex-end;text-align:center;font-size:.72rem}.cols div{flex:1}.cols i{display:block;background:var(--accent);border-radius:5px 5px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--mute);padding:4px 0}nav button.on{color:var(--accent);font-weight:700}
+nav .fab{justify-self:center;justify-content:center;width:64px;height:64px;margin-top:-30px;border-radius:50%;background:var(--green);color:#fff;border:5px solid var(--card)}
 </style>
 </head>
 <body>
-<main>
-<h1>EMI ട്രാക്കർ</h1>
-<div class="nav" style="margin-top:12px"><button id="prev" aria-label="മുൻ മാസം">‹</button><b id="month"></b><button id="next" aria-label="അടുത്ത മാസം">›</button></div>
-<section>
-<small>ഈ മാസത്തെ ആകെ EMI</small>
-<div class="big" id="total"></div>
-<div class="bar"><i id="prog"></i></div>
-<div id="status"></div>
-<label style="margin:12px 0 0">മാസ ശമ്പളം (₹)<input id="salary" type="number" min="0" inputmode="numeric"></label>
-<div id="ratio"></div>
-</section>
-<h2>ഡാഷ്‌ബോർഡ്</h2>
-<div id="dash"></div>
-<h2>എന്റെ ലോണുകൾ</h2>
-<div id="list"></div>
-<h2>പുതിയ ലോൺ ചേർക്കുക</h2>
-<form id="form">
-<label>ലോണിന്റെ പേര്<input name="n" required placeholder="ഉദാ: ബൈക്ക് ലോൺ"></label>
-<label>ലോൺ തുക (₹)<input name="p" type="number" min="1" step="any" required></label>
-<label>കാലാവധി (മാസം)<input name="m" type="number" min="1" max="480" required></label>
-<label>മാസ EMI (₹)<input name="e" type="number" min="1" step="any" required></label>
-<label>ആദ്യ തവണയുടെ മാസം<input name="s" type="month" required></label>
-<label>അടയ്‌ക്കേണ്ട തീയതി (1–31)<input name="d" type="number" min="1" max="31" value="5" required></label>
-<label>ഇതുവരെ അടച്ച തവണകൾ<input name="k" type="number" min="0" value="0"></label>
-<p id="preview" aria-live="polite"></p>
-<button class="go" style="width:100%">ലോൺ ചേർക്കുക</button>
-</form>
-<p><small>വിവരങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു. കണക്കുകൾ ഏകദേശമാണ്; ബാങ്കിന്റെ സ്റ്റേറ്റ്മെന്റുമായി ഒത്തുനോക്കുക.</small></p>
-</main>
+<main id="app"></main>
+<nav id="nav"></nav>
 <script>
-const $=id=>document.getElementById(id),KEY='emi-v1';
+const KEY='emi-v1';
 let data={salary:'',loans:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.loans)data=d}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const T=(ml,en)=>data.lang==='en'?en:ml;
 const inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
-const num=d=>d.getFullYear()*12+d.getMonth();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const idx=s=>{const[y,m]=s.split('-');return +y*12+ +m-1};
-const now=num(new Date());let view=now,armed=null;
+const today=new Date(),now=today.getFullYear()*12+today.getMonth();
+const mon=(n,f='short')=>new Date(Math.floor(n/12),n%12).toLocaleDateString(T('ml-IN','en-IN'),{month:f,year:'numeric'});
+let view=now,tab='home',armed=-1;
 function emi(l){const r=l.r/1200;return r?l.p*r*(1+r)**l.m/((1+r)**l.m-1):l.p/l.m}
-function balance(l){const r=l.r/1200,k=l.paid.length,e=emi(l);if(k>=l.m)return 0;return r?l.p*(1+r)**k-e*((1+r)**k-1)/r:l.p-e*k}
-function rate(p,m,e){
- if(e*m<p-.5)return null;
- let lo=0,hi=1;
- for(let i=0;i<80;i++){const r=(lo+hi)/2;(p*r/(1-(1+r)**-m)>e)?hi=r:lo=r}
- return e*m<=p+.5?0:lo*1200;
+function balance(l){const r=l.r/1200,k=l.paid.length,e=emi(l);if(k>=l.m)return 0;return Math.max(0,r?l.p*(1+r)**k-e*((1+r)**k-1)/r:l.p-e*k)}
+function rate(p,m,e){if(e*m<p-.5)return null;if(e*m<=p+.5)return 0;let lo=0,hi=1;for(let i=0;i<80;i++){const r=(lo+hi)/2;(p*r/(1-(1+r)**-m)>e)?hi=r:lo=r}return lo*1200}
+const P={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',bank:'M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18',pie:'M11 3a9 9 0 1 0 10 10H11zM15 3v6h6a7 7 0 0 0-6-6',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',plus:'M12 5v14M5 12h14',tick:'M5 13l4 4L19 7'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const bar=(a,b)=>`<div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>`;
+function month(){return data.loans.map((l,n)=>({l,n,i:view-idx(l.s),e:emi(l)})).filter(x=>x.i>=0&&x.i<x.l.m).map(x=>({...x,paid:x.l.paid.includes(x.i)})).sort((a,b)=>(a.l.d||5)-(b.l.d||5))}
+const empty=()=>`<p class="mute">${T('+ തൊട്ട് ആദ്യത്തെ ലോൺ ചേർക്കൂ.','Tap + to add your first loan.')}</p>`;
+function home(){
+ const M=month(),total=M.reduce((t,x)=>t+x.e,0),done=M.reduce((t,x)=>t+(x.paid?x.e:0),0),next=M.find(x=>!x.paid),s=+data.salary;
+ const late=data.loans.reduce((t,l)=>{for(let i=0;i<Math.min(l.m,now-idx(l.s));i++)if(!l.paid.includes(i))t++;return t},0);
+ return `<section class="hero">${T('ഇനി അടയ്‌ക്കാനുള്ളത്','Left to pay')}<div class="big">${inr(total-done)}</div>${bar(done,total)}
+ <div class="row"><small>${M.filter(x=>x.paid).length}/${M.length} ${T('തവണ അടച്ചു','paid')}</small><small>${late?late+T(' കുടിശ്ശിക',' overdue'):''}</small></div>
+ <div class="tiles"><div class="tile">${T('ആകെ EMI','Total EMI')}<b>${inr(total)}</b></div><div class="tile">${T('അടച്ചത്','Paid')}<b>${inr(done)}</b></div></div></section>
+ ${next?`<section class="card peach row"><div><h2>${T('അടുത്ത തവണ','Next due')}</h2><small>${esc(next.l.n)}: ${inr(next.e)}, ${T('തീയതി','day')} ${next.l.d||5}</small></div><button data-pay="${next.n}">✓ ${T('അടച്ചു','Paid')}</button></section>`:''}
+ <section class="card"><h2>${T('ലോൺ നില','Loan status')}</h2>${data.loans.length?`<div class="grid">${data.loans.map(l=>`<div class="card"><span class="ic">${svg('bank')}</span><div>${esc(l.n)}</div>${bar(l.paid.length,l.m)}<small>${inr(balance(l))} ${T('ബാക്കി','left')}</small></div>`).join('')}</div>`:empty()}</section>
+ ${M.length?`<section class="card"><h2>${T('ഈ മാസത്തെ തവണകൾ','This month')}</h2>${M.map(x=>`<div class="item"><span class="ic">${svg('bank')}</span><span>${esc(x.l.n)}<br><small>${inr(x.e)}</small></span><button class="chk ${x.paid?'on':''}" data-pay="${x.n}" aria-pressed="${x.paid}" aria-label="${T('അടച്ചു','Paid')}">${svg('tick')}</button></div>`).join('')}</section>`:''}
+ ${s&&total?`<section class="card"><h2>${T('ഈ മാസത്തെ നില','Monthly check')}</h2><span class="${total/s>.4?'warn':''}">${T(`ശമ്പളത്തിന്റെ ${Math.round(total/s*100)}% EMI ആണ്. ബാക്കി ${inr(s-total)}.`,`EMIs take ${Math.round(total/s*100)}% of salary. ${inr(s-total)} remains.`)}</span></section>`:''}`;
 }
-const mon=n=>new Date(Math.floor(n/12),n%12).toLocaleDateString('ml-IN',{month:'short',year:'numeric'});
-function dash(){
- const D=$('dash');D.replaceChildren();
- if(!data.loans.length){D.append(el('small','ലോൺ ചേർത്താൽ നിങ്ങളുടെ നില ഇവിടെ കാണാം.'));return}
- let P=0,B=0,paid=0,I=0,end=0;
- data.loans.forEach(l=>{const e=emi(l),b=Math.max(0,balance(l));P+=l.p;B+=b;paid+=e*l.paid.length;I+=e*l.m-l.p;if(l.paid.length<l.m)end=Math.max(end,idx(l.s)+l.m-1,now)});
- const box=()=>{const x=el('section');D.append(x);return x};
- const a=box(),g=el('div',null,'grid');
- [['ആകെ എടുത്ത ലോൺ',inr(P)],['ഇനി തീരാനുള്ള മുതൽ',inr(B)],['ഇതുവരെ അടച്ചത്',inr(paid)],['ആകെ പലിശ ചെലവ്',inr(I)],['അതിൽ കൊടുത്ത പലിശ',inr(Math.max(0,paid-(P-B)))],['കടം തീരുന്നത്',end?mon(end):'തീർന്നു 🎉']].forEach(([k,v])=>{const d=el('div');d.append(el('small',k),el('b',v));g.append(d)});
- a.append(g);
- const bar=(title,x,total,left,right)=>{const c=box(),s=el('div',null,'split'),i=el('i'),u=el('u');i.style.width=x/total*100+'%';u.style.width=100-x/total*100+'%';s.append(i,u);const r=el('div',null,'row');r.append(el('small',left),el('small',right));c.append(el('b',title),s,r)};
- bar(`ലോണിന്റെ ${Math.round((P-B)/P*100)}% മുതൽ തീർന്നു`,P-B,P,'പച്ച: തീർന്നത്','ചുവപ്പ്: ബാക്കി');
- bar(`തിരിച്ചടയ്‌ക്കുന്ന ഓരോ ₹100-ലും ₹${Math.round(I/(P+I)*100)} പലിശ`,P,P+I,'പച്ച: മുതൽ '+inr(P),'ചുവപ്പ്: പലിശ '+inr(I));
- const v=[0,1,2,3,4,5].map(n=>data.loans.reduce((t,l)=>{const i=now+n-idx(l.s);return t+(i>=0&&i<l.m&&!l.paid.includes(i)?emi(l):0)},0));
- const c=box(),cols=el('div',null,'cols'),max=Math.max(...v,1);
- v.forEach((x,n)=>{const d=el('div'),i=el('i');i.style.height=x/max*80+'px';d.append(el('span',inr(x)),i,el('span',mon(now+n).split(' ')[0]));cols.append(d)});
- c.append(el('b','അടുത്ത 6 മാസം അടയ്‌ക്കാനുള്ളത്'),cols);
+function loans(){return `<section class="card"><h2>${T('എന്റെ ലോണുകൾ','My loans')}</h2>${data.loans.length?data.loans.map((l,n)=>`<div class="item"><span class="ic">${svg('bank')}</span><span><b>${esc(l.n)}</b> ${inr(emi(l))}<br><small>${l.paid.length}/${l.m}. ${T('പലിശ','Rate')} ${l.r.toFixed(2)}%. ${T('തീരുന്നത്','Ends')} ${mon(idx(l.s)+l.m-1)}</small></span><button class="warn" data-del="${n}">${armed===n?T('ഉറപ്പാണോ?','Sure?'):T('നീക്കുക','Delete')}</button></div>`).join(''):empty()}</section>`}
+function report(){
+ if(!data.loans.length)return `<section class="card">${empty()}</section>`;
+ let p=0,b=0,pd=0,I=0,end=0;
+ data.loans.forEach(l=>{const e=emi(l);p+=l.p;b+=balance(l);pd+=e*l.paid.length;I+=e*l.m-l.p;if(l.paid.length<l.m)end=Math.max(end,idx(l.s)+l.m-1,now)});
+ const v=[0,1,2,3,4,5].map(k=>data.loans.reduce((t,l)=>{const i=now+k-idx(l.s);return t+(i>=0&&i<l.m&&!l.paid.includes(i)?emi(l):0)},0)),max=Math.max(...v,1);
+ return `<section class="hero">${T('ഇനി തീരാനുള്ള മുതൽ','Principal outstanding')}<div class="big">${inr(b)}</div>${bar(p-b,p)}<small>${Math.round((p-b)/p*100)}% ${T('തീർന്നു','cleared')}</small>
+ <div class="tiles"><div class="tile">${T('ആകെ ലോൺ','Borrowed')}<b>${inr(p)}</b></div><div class="tile">${T('അടച്ചത്','Paid so far')}<b>${inr(pd)}</b></div><div class="tile">${T('ആകെ പലിശ','Total interest')}<b>${inr(I)}</b></div><div class="tile">${T('കടം തീരുന്നത്','Debt-free')}<b>${end?mon(end):'🎉'}</b></div></div></section>
+ <section class="card"><h2>${T('അടുത്ത 6 മാസം','Next 6 months')}</h2><div class="cols">${v.map((x,k)=>`<div>${inr(x)}<i style="height:${x/max*90}px"></i>${mon(now+k).split(' ')[0]}</div>`).join('')}</div></section>`;
 }
-function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const field=(n,ml,en,a)=>`<label>${T(ml,en)}<input name="${n}" required ${a}></label>`;
+const add=()=>`<form class="card" id="form"><h2>${T('പുതിയ ലോൺ','New loan')}</h2>${field('n','പേര്','Name','')}${field('p','ലോൺ തുക (₹)','Loan amount (₹)','type="number" min="1" step="any"')}${field('m','കാലാവധി (മാസം)','Tenure (months)','type="number" min="1" max="480"')}${field('e','മാസ EMI (₹)','Monthly EMI (₹)','type="number" min="1" step="any"')}${field('s','ആദ്യ തവണയുടെ മാസം','First EMI month','type="month"')}${field('d','അടയ്‌ക്കേണ്ട തീയതി','Due day','type="number" min="1" max="31" value="5"')}${field('k','ഇതുവരെ അടച്ച തവണകൾ','Instalments already paid','type="number" min="0" value="0"')}<p id="preview" aria-live="polite"></p><button class="go">${T('ലോൺ ചേർക്കുക','Add loan')}</button></form>`;
+const settings=()=>`<section class="card"><h2>${T('സെറ്റിങ്സ്','Settings')}</h2><label>${T('മാസ ശമ്പളം (₹)','Monthly salary (₹)')}<input id="salary" type="number" min="0" value="${esc(data.salary)}"></label><small>${T('വിവരങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം. പലിശ നിരക്ക് ഏകദേശമാണ്.','Data stays in this browser. Interest rates are estimates.')}</small></section>`;
 function render(){
- $('month').textContent=new Date(Math.floor(view/12),view%12).toLocaleDateString('ml-IN',{month:'long',year:'numeric'});
- let total=0,done=0;$('list').replaceChildren();
- data.loans.forEach(l=>{
-  const i=view-idx(l.s),due=i>=0&&i<l.m,paid=l.paid.includes(i),e=emi(l);
-  if(due){total+=e;if(paid)done+=e}
-  const late=[...Array(Math.max(0,Math.min(l.m,now-idx(l.s))))].filter((_,j)=>!l.paid.includes(j)).length;
-  const c=el('div',null,'loan'),top=el('div',null,'row'),bar=el('div',null,'bar'),fill=el('i'),acts=el('div',null,'row');
-  top.append(el('b',l.n),el('b',inr(e)));
-  fill.style.width=l.paid.length/l.m*100+'%';bar.append(fill);
-  c.append(top,el('small',`എല്ലാ മാസവും ${l.d||5}-ാം തീയതി. പലിശ ഏകദേശം ${l.r.toFixed(2)}% (വർഷം). തീരുന്നത് ${mon(idx(l.s)+l.m-1)}`),bar,el('small',`${l.paid.length}/${l.m} തവണ അടച്ചു. ബാക്കി മുതൽ ${inr(balance(l))}. ആകെ പലിശ ${inr(e*l.m-l.p)}`));
-  if(late)c.append(el('div',`${late} മുൻ തവണ കുടിശ്ശിക`,'warn'));
-  const pay=el('button',!due?'ഈ മാസം തവണയില്ല':paid?'✓ അടച്ചു':'അടച്ചതായി രേഖപ്പെടുത്തുക',due&&!paid?'go':'');
-  pay.disabled=!due;
-  pay.onclick=()=>{l.paid=paid?l.paid.filter(x=>x!==i):[...l.paid,i];save();render()};
-  const del=el('button',armed===l?'ഉറപ്പാണോ?':'നീക്കം ചെയ്യുക','warn');
-  del.onclick=()=>{if(armed===l){data.loans=data.loans.filter(x=>x!==l);armed=null;save()}else armed=l;render()};
-  acts.append(pay,del);acts.style.marginTop='10px';c.append(acts);$('list').append(c);
- });
- if(!data.loans.length)$('list').append(el('small','ലോണുകൾ ഇല്ല. താഴെ ആദ്യത്തേത് ചേർക്കൂ.'));
- $('total').textContent=inr(total);
- $('prog').style.width=(total?done/total*100:0)+'%';
- $('status').textContent=`അടച്ചത് ${inr(done)}, ബാക്കി ${inr(total-done)}`;
- dash();
- const s=+data.salary,p=s?total/s*100:0;
- $('ratio').textContent=s?`ശമ്പളത്തിന്റെ ${p.toFixed(0)}% EMI. കൈയിൽ ബാക്കി ${inr(s-total)}`:'';
- $('ratio').className=p>40?'warn':'';
+ const app=document.getElementById('app');
+ app.innerHTML=`<header><div><button data-mv="-1" aria-label="Previous month">‹</button><b>${mon(view,'long')}</b><button data-mv="1" aria-label="Next month">›</button></div><button class="pill" data-lang>${T('EN','മ')}</button></header>`+{home,loans,report,add,settings}[tab]();
+ const nb=(t,i,l)=>`<button data-tab="${t}" class="${tab===t?'on':''}">${svg(i)}${l}</button>`;
+ document.getElementById('nav').innerHTML=nb('home','home',T('ഈ മാസം','Month'))+nb('loans','bank',T('ലോണുകൾ','Loans'))+`<button class="fab" data-tab="add" aria-label="Add loan">${svg('plus')}</button>`+nb('report','pie',T('റിപ്പോർട്ട്','Report'))+nb('settings','gear',T('സെറ്റിങ്സ്','Settings'));
 }
-const f=$('form');
-const read=()=>({n:f.n.value.trim(),p:+f.p.value,r:rate(+f.p.value,+f.m.value,+f.e.value),m:+f.m.value,d:+f.d.value,s:f.s.value});
-const BAD='EMI × കാലാവധി ലോൺ തുകയേക്കാൾ കുറവാണ്. EMI അല്ലെങ്കിൽ കാലാവധി പരിശോധിക്കൂ.';
-f.oninput=()=>{const l=read(),e=+f.e.value;$('preview').textContent=!(l.p>0&&l.m>0&&e>0)?'':l.r===null?BAD:`പലിശ നിരക്ക്: ഏകദേശം ${l.r.toFixed(2)}% (വർഷം, കുറയുന്ന ബാക്കിയിൽ). ആകെ പലിശ ${inr(e*l.m-l.p)}`+(l.r>36?'. നിരക്ക് വളരെ കൂടുതലാണ്, അക്കങ്ങൾ ഒന്നുകൂടി നോക്കൂ.':'')};
-f.onsubmit=ev=>{ev.preventDefault();const l=read();if(l.r===null){$('preview').textContent=BAD;return}const k=Math.min(l.m,Math.max(0,Math.floor(+f.k.value)));l.paid=[...Array(k).keys()];data.loans.push(l);save();f.reset();$('preview').textContent='';render()};
-$('salary').value=data.salary;
-$('salary').oninput=e=>{data.salary=e.target.value;save();render()};
-$('prev').onclick=()=>{view--;render()};
-$('next').onclick=()=>{view++;render()};
+const read=f=>({n:f.n.value.trim(),p:+f.p.value,r:rate(+f.p.value,+f.m.value,+f.e.value),m:+f.m.value,d:+f.d.value,s:f.s.value});
+const BAD=()=>T('EMI × കാലാവധി ലോൺ തുകയേക്കാൾ കുറവാണ്.','EMI × tenure is less than the loan amount.');
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;armed=-1;scrollTo(0,0)}
+ else if(d.mv)view+=+d.mv;
+ else if('lang' in d)data.lang=data.lang==='en'?'ml':'en';
+ else if(d.pay){const l=data.loans[d.pay],i=view-idx(l.s);l.paid=l.paid.includes(i)?l.paid.filter(x=>x!==i):[...l.paid,i]}
+ else if(d.del){if(armed===+d.del){data.loans.splice(armed,1);armed=-1}else armed=+d.del}
+ else return;
+ save();render();
+});
+document.addEventListener('input',ev=>{
+ if(ev.target.id==='salary'){data.salary=ev.target.value;save();return}
+ const f=ev.target.form;if(!f)return;const l=read(f),e=+f.e.value;
+ document.getElementById('preview').textContent=!(l.p>0&&l.m>0&&e>0)?'':l.r===null?BAD():`${T('പലിശ ഏകദേശം','Interest about')} ${l.r.toFixed(2)}% ${T('(വർഷം)','a year')}`;
+});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();const f=ev.target,l=read(f);
+ if(l.r===null){document.getElementById('preview').textContent=BAD();return}
+ l.paid=[...Array(Math.min(l.m,Math.max(0,Math.floor(+f.k.value)))).keys()];
+ data.loans.push(l);save();tab='home';render();
+});
 render();
 </script>
 </body>
